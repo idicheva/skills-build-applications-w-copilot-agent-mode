@@ -25,9 +25,12 @@ SECRET_KEY = 'django-insecure-zhj*j$bi^9xcp!*-_p@9nc_zuz#$oozla0_8pxm0+e9z((p905
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
 
-
+import os
+CODESPACE_NAME = os.environ.get('CODESPACE_NAME')
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+if CODESPACE_NAME:
+    ALLOWED_HOSTS.append(f"{CODESPACE_NAME}-8000.app.github.dev")
 # Application definition
 
 INSTALLED_APPS = [
@@ -39,8 +42,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'octofit_tracker',
     'rest_framework',
-    'djongo',
-    'corsheaders',
+	'djongo',
+	'corsheaders',
 ]
 
 MIDDLEWARE = [
